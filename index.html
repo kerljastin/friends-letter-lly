@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>A Little World for You ♡</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Playfair+Display:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --olive: #727b48;
+    --olive-dark: #4b5432;
+    --olive-light: #a5ad7d;
+    --cream: #fff9e9;
+    --pink: #e8b9c8;
+    --sage: #dce3c9;
+    --brown: #665b45;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at 10% 10%, #929b63 0%, transparent 35%),
+        radial-gradient(circle at 90% 90%, #59643a 0%, transparent 40%),
+        var(--olive);
+    color: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+}
+
+/* Background decoration */
+
+.background-heart {
+    position: fixed;
+    color: rgba(255, 249, 233, 0.13);
+    font-size: 25px;
+    pointer-events: none;
+    animation: floatHeart 6s ease-in-out infinite;
+}
+
+.heart1 {
+    top: 15%;
+    left: 8%;
+}
+
+.heart2 {
+    top: 55%;
+    right: 7%;
+    animation-delay: -3s;
+}
+
+.heart3 {
+    bottom: 12%;
+    left: 15%;
+    animation-delay: -2s;
+}
+
+@keyframes floatHeart {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-15px);
+    }
+}
+
+/* Layout */
+
+.container {
+    width: min(100% - 32px, 850px);
+    margin: auto;
+}
+
+header {
+    text-align: center;
+    padding: 65px 15px 25px;
+}
+
+.eyebrow {
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: #e7dcb8;
+    margin-bottom: 15px;
+}
+
+header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(35px, 7vw, 58px);
+    font-weight: 400;
+    font-style: italic;
+    color: var(--cream);
+}
+
+header p {
+    margin-top: 15px;
+    font-size: 14px;
+    color: #e5e4c9;
+}
+
+/* Lily garden */
+
+.garden {
+    position: relative;
+    width: min(100%, 520px);
+    height: 225px;
+    margin: 0 auto 20px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-evenly;
+}
+
+.lily {
+    position: relative;
+    flex: 0 0 150px;
+    width: 150px;
+    height: 190px;
+    transform-origin: bottom center;
+    animation: sway 4s ease-in-out infinite;
+}
+
+.lily svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+.lily.left {
+    transform: rotate(-5deg);
+}
+
+.lily.center {
+    height: 205px;
+    z-index: 2;
+    animation-delay: -2s;
+}
+
+.lily.right {
+    transform: rotate(5deg);
+    animation-delay: -1s;
+}
+
+@keyframes sway {
+    0%, 100% {
+        transform: rotate(-2deg);
+    }
+
+    50% {
+        transform: rotate(3deg);
+    }
+}
+
+.petals {
+    transform-origin: 75px 75px;
+    animation: bloom 3s ease-in-out infinite alternate;
+}
+
+@keyframes bloom {
+    from {
+        transform: scale(.94);
+    }
+
+    to {
+        transform: scale(1.04);
+    }
+}
+
+.petal {
+    fill: url(#petalGradient);
+    stroke: #d7a7b9;
+    stroke-width: 1.2;
+}
+
+.stamen {
+    fill: #e2bd6b;
+}
+
+/* Letter */
+
+.letter {
+    width: min(100%, 530px);
+    margin: 0 auto 65px;
+    padding: 32px;
+    background: var(--cream);
+    color: var(--brown);
+    border-radius: 24px;
+    text-align: center;
+    box-shadow: 0 15px 45px rgba(35, 40, 20, .18);
+}
+
+.letter small {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #9b9670;
+    margin-bottom: 14px;
+}
+
+.letter h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    font-weight: 400;
+    font-style: italic;
+    color: #737b4b;
+    margin-bottom: 18px;
+}
+
+.letter p {
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.divider {
+    width: 45px;
+    height: 1px;
+    background: #c9c9a5;
+    margin: 22px auto;
+}
+
+button {
+    border: none;
+    border-radius: 30px;
+    padding: 13px 24px;
+    background: var(--olive);
+    color: white;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    cursor: pointer;
+    transition: .25s;
+}
+
+button:hover {
+    background: var(--olive-dark);
+    transform: translateY(-2px);
+}
+
+button:active {
+    transform: scale(.97);
+}
+
+.hidden-message {
+    display: none;
+    text-align: left;
+    margin-top: 25px;
+    animation: fadeIn .7s ease;
+}
+
+.hidden-message.show {
+    display: block;
+}
+
+.signature {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-style: italic;
+    text-align: right;
+    color: #858c5b;
+    margin-top: 20px;
+}
+
+/* Your Favorites */
+
+.favorites {
+    padding: 45px 0 70px;
+    text-align: center;
+}
+
+.section-label {
+    color: #e2d8b4;
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+
+.favorites h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 6vw, 43px);
+    font-weight: 400;
+    font-style: italic;
+    margin-bottom: 12px;
+}
+
+.section-description {
+    color: #e4e5c9;
+    font-size: 13px;
+    margin-bottom: 30px;
+}
+
+/* Favorite cards */
+
+.favorite-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.favorite-card {
+    background: var(--cream);
+    color: var(--brown);
+    border-radius: 22px;
+    padding: 20px 15px;
+    min-width: 0;
+    box-shadow: 0 10px 30px rgba(30, 35, 15, .12);
+    transition: transform .3s;
+}
+
+.favorite-card:hover {
+    transform: translateY(-6px);
+}
+
+.favorite-art {
+    height: 145px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 10px;
+}
+
+.favorite-art svg {
+    height: 100%;
+    width: 100%;
+    max-width: 175px;
+}
+
+.favorite-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 400;
+    margin-bottom: 8px;
+}
+
+.favorite-card p {
+    font-size: 12px;
+    line-height: 1.7;
+    color: #8b8068;
+    min-height: 40px;
+}
+
+.favorite-card button {
+    margin-top: 15px;
+    font-size: 12px;
+    padding: 11px 17px;
+}
+
+/* Interactive message */
+
+.favorite-message {
+    display: none;
+    background: rgba(255, 249, 233, .96);
+    color: var(--brown);
+    max-width: 500px;
+    margin: 25px auto 0;
+    padding: 25px;
+    border-radius: 20px;
+    animation: fadeIn .5s ease;
+}
+
+.favorite-message.show {
+    display: block;
+}
+
+.favorite-message h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    font-weight: 400;
+    font-style: italic;
+    color: var(--olive);
+    margin-bottom: 10px;
+}
+
+.favorite-message p {
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.favorite-message button {
+    margin-top: 15px;
+}
+
+/* Footer */
+
+footer {
+    text-align: center;
+    padding: 0 20px 35px;
+    font-size: 12px;
+    color: #e4dfbf;
+}
+
+footer span {
+    color: #f0c6d5;
+}
+
+/* Animations */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive */
+
+@media (max-width: 600px) {
+    header {
+        padding-top: 45px;
+    }
+
+    .garden {
+        height: 190px;
+        max-width: 340px;
+    }
+
+    .lily {
+        width: 115px;
+        height: 160px;
+    }
+
+    .lily.center {
+        bottom: 12px;
+        z-index: 2;
+        animation-delay: -2s;
+    }
+
+    .letter {
+        padding: 25px 22px;
+        margin-bottom: 45px;
+    }
+
+    .favorite-grid {
+        grid-template-columns: 1fr;
+        max-width: 300px;
+        margin: auto;
+        gap: 16px;
+    }
+
+    .favorite-card {
+        padding: 22px;
+    }
+
+    .favorite-art {
+        height: 150px;
+    }
+
+    .favorite-card p {
+        min-height: auto;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}
+
+/* Lily garden */
+.garden {
+    position: relative;
+    width: min(100%, 520px);
+    height: 225px;
+    margin: 0 auto 20px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-evenly;
+}
+
+.lily {
+    position: relative;
+    flex: 0 0 150px;
+    width: 150px;
+    height: 190px;
+    transform-origin: bottom center;
+    animation: sway 4s ease-in-out infinite;
+}
+
+.lily svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+.lily.left {
+    transform: rotate(-5deg);
+}
+
+.lily.center {
+    height: 205px;
+    z-index: 2;
+    animation-delay: -2s;
+}
+
+.lily.right {
+    transform: rotate(5deg);
+    animation-delay: -1s;
+}
+
+@keyframes sway {
+    0%, 100% {
+        transform: rotate(-2deg);
+    }
+
+    50% {
+        transform: rotate(3deg);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background-heart heart1">♡</div>
+<div class="background-heart heart2">✿</div>
+<div class="background-heart heart3">♡</div>
+
+<header>
+    <div class="eyebrow">A little world made for you</div>
+    <h1>A Friendship Letter For You</h1>
+    <p>Flowers, favorite things, and a little bit of love.</p>
+</header>
+
+<div class="container">
+
+<!-- Lily garden -->
+
+<div class="garden">
+
+    <div class="lily left">
+        <svg viewBox="0 0 150 190">
+            <defs>
+                <linearGradient id="petalGradient" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#fffaf4"/>
+                    <stop offset="60%" stop-color="#f1d6e1"/>
+                    <stop offset="100%" stop-color="#d6a5ba"/>
+                </linearGradient>
+            </defs>
+
+            <path d="M75 190 Q65 140 75 75"
+                  fill="none" stroke="#84975e" stroke-width="4"/>
+
+            <path d="M72 155 Q35 125 25 145 Q50 165 72 155"
+                  fill="#a7b78a"/>
+
+            <g class="petals">
+                <path class="petal" d="M75 78 C35 65 15 20 60 15 C75 25 78 55 75 78"/>
+                <path class="petal" d="M75 78 C115 65 135 20 90 15 C75 25 72 55 75 78"/>
+                <path class="petal" d="M75 78 C40 95 10 80 35 45 C55 40 70 60 75 78"/>
+                <path class="petal" d="M75 78 C110 95 140 80 115 45 C95 40 80 60 75 78"/>
+                <path class="petal" d="M75 78 C45 65 50 30 75 25 C100 30 105 65 75 78"/>
+            </g>
+
+            <path d="M75 75 L58 42 M75 75 L92 42 M75 75 L75 35"
+                  stroke="#b98d4b" stroke-width="2"/>
+
+            <circle class="stamen" cx="58" cy="42" r="4"/>
+            <circle class="stamen" cx="92" cy="42" r="4"/>
+            <circle class="stamen" cx="75" cy="35" r="4"/>
+        </svg>
+    </div>
+
+    <div class="lily center">
+        <svg viewBox="0 0 150 190">
+            <path d="M75 190 Q75 140 75 75"
+                  fill="none" stroke="#84975e" stroke-width="4"/>
+
+            <path d="M75 160 Q25 125 20 145 Q45 170 75 160"
+                  fill="#a7b78a"/>
+
+            <g class="petals">
+                <path class="petal" d="M75 80 C25 60 20 10 65 12 C80 30 80 55 75 80"/>
+                <path class="petal" d="M75 80 C125 60 130 10 85 12 C70 30 70 55 75 80"/>
+                <path class="petal" d="M75 80 C35 100 5 75 30 40 C55 35 70 60 75 80"/>
+                <path class="petal" d="M75 80 C115 100 145 75 120 40 C95 35 80 60 75 80"/>
+                <path class="petal" d="M75 80 C45 55 50 25 75 20 C100 25 105 55 75 80"/>
+            </g>
+
+            <path d="M75 78 L55 40 M75 78 L95 40 M75 78 L75 32"
+                  stroke="#b98d4b" stroke-width="2"/>
+
+            <circle class="stamen" cx="55" cy="40" r="4"/>
+            <circle class="stamen" cx="95" cy="40" r="4"/>
+            <circle class="stamen" cx="75" cy="32" r="4"/>
+        </svg>
+    </div>
+
+    <div class="lily right">
+        <svg viewBox="0 0 150 190">
+            <path d="M75 190 Q85 140 75 75"
+                  fill="none" stroke="#84975e" stroke-width="4"/>
+
+            <path d="M78 155 Q120 125 130 145 Q105 165 78 155"
+                  fill="#a7b78a"/>
+
+            <g class="petals">
+                <path class="petal" d="M75 78 C35 65 15 20 60 15 C75 25 78 55 75 78"/>
+                <path class="petal" d="M75 78 C115 65 135 20 90 15 C75 25 72 55 75 78"/>
+                <path class="petal" d="M75 78 C40 95 10 80 35 45 C55 40 70 60 75 78"/>
+                <path class="petal" d="M75 78 C110 95 140 80 115 45 C95 40 80 60 75 78"/>
+                <path class="petal" d="M75 78 C45 65 50 30 75 25 C100 30 105 65 75 78"/>
+            </g>
+
+            <path d="M75 75 L58 42 M75 75 L92 42 M75 75 L75 35"
+                  stroke="#b98d4b" stroke-width="2"/>
+
+            <circle class="stamen" cx="58" cy="42" r="4"/>
+            <circle class="stamen" cx="92" cy="42" r="4"/>
+            <circle class="stamen" cx="75" cy="35" r="4"/>
+        </svg>
+    </div>
+
+</div>
+
+<!-- Letter interaction -->
+
+<section class="letter">
+
+    <small>A little letter</small>
+
+    <h2>Dear Lly Anne,</h2>
+
+    <p>
+        I made this little corner of the internet
+        just for you. A small reminder that
+       you've been a good friend to me.
+    </p>
+
+    <div class="divider"></div>
+
+    <p>
+        I hope your days bloom with happiness,
+        warmth, and beautiful little moments.
+    </p>
+
+    <button onclick="toggleLetter()"
+            id="letterButton">
+        Open my letter ♡
+    </button>
+
+    <div class="hidden-message" id="letterMessage">
+
+        <p>
+           I know this is a little different from the wish you asked for, 
+           but I hope it still brings a smile to your face.
+        </p>
+ <div class="divider"></div>
+
+        <p>
+            I picked the bracelet and the lily because they reminded me of you.
+            Why? Because I know these things are your favorites, and 
+            I wanted to make sure you had a little something that would make you happy.
+           Thank you for being such a good friend and making
+                ordinary days feel a little more special. 
+                Continue to always put an effort for your friends, 
+                and I hope you know that it doesn't go unnoticed.
+                You deserve all the beautiful things
+                this world has to offer.
+        </p>
+ <div class="divider"></div>
+
+        <p>
+            Whenever you see a lily, I hope it
+            reminds you of this little letter.
+        </p>
+
+        <div class="signature">
+            ~Kearl ♡
+        </div>
+
+    </div>
+
+</section>
+
+<!-- Your Favorites -->
+
+<section class="favorites" id="favorites">
+
+    <div class="section-label">A collection of little joys</div>
+
+    <h2>Your Favorites</h2>
+
+    <p class="section-description">
+        A few things that make your world extra cute ♡
+    </p>
+
+    <div class="favorite-grid">
+
+        <!-- Snoopy -->
+
+        <article class="favorite-card">
+
+            <div class="favorite-art">
+
+                <svg viewBox="0 0 180 150"
+                     role="img"
+                     aria-label="Cute cartoon white dog">
+
+                    <!-- Tail -->
+                    <path d="M55 105 Q30 95 38 75 Q45 65 52 78"
+                          fill="white"
+                          stroke="#292923"
+                          stroke-width="3"
+                          stroke-linecap="round"/>
+
+                    <!-- Body -->
+                    <ellipse cx="90" cy="105"
+                             rx="43" ry="27"
+                             fill="white"
+                             stroke="#292923"
+                             stroke-width="3"/>
+
+                    <!-- Ear -->
+                    <path d="M102 35 Q132 28 133 70
+                             Q135 100 112 95 Q100 80 102 35"
+                          fill="#292923"/>
+
+                    <!-- Head -->
+                    <ellipse cx="88" cy="68"
+                             rx="42" ry="36"
+                             fill="white"
+                             stroke="#292923"
+                             stroke-width="3"/>
+
+                    <!-- Muzzle -->
+                    <ellipse cx="60" cy="77"
+                             rx="24" ry="16"
+                             fill="white"
+                             stroke="#292923"
+                             stroke-width="2.5"/>
+
+                    <!-- Nose -->
+                    <ellipse cx="40" cy="71"
+                             rx="8" ry="6"
+                             fill="#292923"/>
+
+                    <!-- Eye -->
+                    <circle cx="82" cy="57" r="3"
+                            fill="#292923"/>
+
+                    <!-- Collar -->
+                    <path d="M74 101 Q95 111 116 100"
+                          fill="none"
+                          stroke="#c85d70"
+                          stroke-width="7"
+                          stroke-linecap="round"/>
+
+                    <!-- Feet -->
+                    <ellipse cx="72" cy="130"
+                             rx="20" ry="8"
+                             fill="white"
+                             stroke="#292923"
+                             stroke-width="2.5"/>
+
+                    <ellipse cx="112" cy="130"
+                             rx="20" ry="8"
+                             fill="white"
+                             stroke="#292923"
+                             stroke-width="2.5"/>
+
+                    <!-- Heart -->
+                    <text x="145" y="35"
+                          font-size="25"
+                          fill="#d98ba8">♡</text>
+
+                </svg>
+
+            </div>
+
+            <h3>Snoopy</h3>
+
+            <p>Your favorite little beagle.</p>
+
+            <button onclick="showFavorite('snoopy')">
+                Say hello ♡
+            </button>
+
+        </article>
+
+        <!-- Matcha -->
+
+        <article class="favorite-card">
+
+            <div class="favorite-art">
+
+                <svg viewBox="0 0 180 150"
+                     role="img"
+                     aria-label="A cute matcha drink">
+
+                    <!-- Straw -->
+                    <path d="M102 30 L120 5"
+                          stroke="#8ca96c"
+                          stroke-width="9"
+                          stroke-linecap="round"/>
+
+                    <!-- Cup lid -->
+                    <rect x="45" y="35"
+                          width="90" height="12"
+                          rx="5"
+                          fill="#d5dfc1"
+                          stroke="#879a6e"
+                          stroke-width="2"/>
+
+                    <!-- Drink -->
+                    <path d="M52 47 L128 47
+                             L117 125
+                             Q90 138 63 125Z"
+                          fill="#b7c99a"
+                          stroke="#82996a"
+                          stroke-width="2.5"/>
+
+                    <!-- Matcha foam -->
+                    <ellipse cx="90" cy="47"
+                             rx="38" ry="10"
+                             fill="#8ca96c"/>
+
+                    <!-- Foam heart -->
+                    <path d="M90 42
+                             C80 30 68 43 90 58
+                             C112 43 100 30 90 42Z"
+                          fill="#f7f2df"/>
+
+                    <!-- Label -->
+                    <rect x="65" y="76"
+                          width="50" height="30"
+                          rx="7"
+                          fill="#f8f4df"/>
+
+                    <text x="90" y="89"
+                          text-anchor="middle"
+                          font-size="9"
+                          fill="#718653"
+                          font-family="sans-serif">
+                        little
+                    </text>
+
+                    <text x="90" y="100"
+                          text-anchor="middle"
+                          font-size="10"
+                          fill="#718653"
+                          font-family="sans-serif"
+                          font-weight="bold">
+                        MATCHA
+                    </text>
+
+                    <!-- Sparkles -->
+                    <text x="28" y="55"
+                          font-size="20"
+                          fill="#c4d2a9">✦</text>
+
+                    <text x="145" y="95"
+                          font-size="18"
+                          fill="#c4d2a9">✧</text>
+
+                </svg>
+
+            </div>
+
+            <h3>Matcha</h3>
+
+            <p>A little cup of happiness.</p>
+
+            <button onclick="showFavorite('matcha')">
+                Take a sip ♡
+            </button>
+
+        </article>
+
+        <!-- Totoro -->
+
+        <article class="favorite-card">
+
+            <div class="favorite-art">
+
+                <svg viewBox="0 0 180 150"
+                     role="img"
+                     aria-label="Cute round forest spirit with pointed ears">
+
+                    <!-- Ears -->
+                    <path d="M50 65 L42 20
+                             Q62 22 75 52Z"
+                          fill="#89947c"
+                          stroke="#42483d"
+                          stroke-width="3"/>
+
+                    <path d="M105 52 L138 20
+                             Q143 48 125 70Z"
+                          fill="#89947c"
+                          stroke="#42483d"
+                          stroke-width="3"/>
+
+                    <!-- Body -->
+                    <path d="M32 112
+                             Q25 65 60 50
+                             Q90 35 120 50
+                             Q155 65 148 112
+                             Q140 140 90 140
+                             Q40 140 32 112Z"
+                          fill="#89947c"
+                          stroke="#42483d"
+                          stroke-width="3"/>
+
+                    <!-- Belly -->
+                    <ellipse cx="90" cy="108"
+                             rx="40" ry="27"
+                             fill="#eee9d9"
+                             stroke="#42483d"
+                             stroke-width="2"/>
+
+                    <!-- Eyes -->
+                    <circle cx="66" cy="77" r="7"
+                            fill="white"/>
+
+                    <circle cx="114" cy="77" r="7"
+                            fill="white"/>
+
+                    <circle cx="67" cy="78" r="3.5"
+                            fill="#292923"/>
+
+                    <circle cx="113" cy="78" r="3.5"
+                            fill="#292923"/>
+
+                    <!-- Nose -->
+                    <ellipse cx="90" cy="88"
+                             rx="7" ry="5"
+                             fill="#42483d"/>
+
+                    <!-- Whiskers -->
+                    <path d="M57 90 L35 85
+                             M57 96 L34 98
+                             M123 90 L145 85
+                             M123 96 L146 98"
+                          stroke="#42483d"
+                          stroke-width="2"
+                          stroke-linecap="round"/>
+
+                    <!-- Belly markings -->
+                    <path d="M75 100 L80 108 L85 100
+                             M95 100 L100 108 L105 100"
+                          fill="none"
+                          stroke="#89947c"
+                          stroke-width="3"
+                          stroke-linecap="round"/>
+
+                    <!-- Small leaf -->
+                    <path d="M135 40 Q155 15 160 42
+                             Q150 55 135 40Z"
+                          fill="#a8bb86"/>
+
+                </svg>
+
+            </div>
+
+            <h3>Totoro</h3>
+
+            <p>Your cozy forest friend.</p>
+
+            <button onclick="showFavorite('totoro')">
+                Visit the forest ♡
+            </button>
+
+        </article>
+
+    </div>
+
+    <!-- Separate favorite interaction -->
+
+    <div class="favorite-message" id="favoriteMessage">
+
+        <h3 id="favoriteTitle">A little surprise ♡</h3>
+
+        <p id="favoriteText">
+            Something sweet just for you.
+        </p>
+
+        <button onclick="closeFavorite()">
+            Close ♡
+        </button>
+
+    </div>
+
+</section>
+
+</div>
+
+<footer>
+    Made with little flowers and lots of <span>♡</span>
+</footer>
+
+<script>
+
+/* Letter interaction */
+
+function toggleLetter() {
+    const message = document.getElementById("letterMessage");
+    const button = document.getElementById("letterButton");
+
+    message.classList.toggle("show");
+
+    button.textContent = message.classList.contains("show")
+        ? "Close my letter ♡"
+        : "Open my letter ♡";
+}
+
+
+/* Your Favorites interactions */
+
+const favoriteContent = {
+    snoopy: {
+        title: "Hello, Lly, I'm Snoopy! ♡",
+        text: "A little beagle with a big heart. Sending you a tiny Snoopy hug and a reminder that you deserve a happy day."
+    },
+
+    matcha: {
+        title: "Matcha time! 🍵",
+        text: "Imagine a cozy afternoon, a little matcha latte, and absolutely no worries. This one's your virtual cup of happiness."
+    },
+
+    totoro: {
+        title: "Welcome to the forest 🌿",
+        text: "A quiet little forest, soft rain, and a friendly forest spirit waiting to keep you company. Take a little break and enjoy the magic."
+    }
+};
+
+function showFavorite(name) {
+    const content = favoriteContent[name];
+
+    document.getElementById("favoriteTitle").textContent =
+        content.title;
+
+    document.getElementById("favoriteText").textContent =
+        content.text;
+
+    const message = document.getElementById("favoriteMessage");
+
+    message.classList.add("show");
+
+    message.scrollIntoView({
+        behavior: "smooth",
+        block: "nearest"
+    });
+}
+
+function closeFavorite() {
+    document.getElementById("favoriteMessage")
+        .classList.remove("show");
+}
+
+</script>
+
+</body>
+</html>
